@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoValue Pro — Used Car Valuation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --accent: #e63946;
+      --dark: #1a1a2e;
+      --card: #16213e;
+      --muted: #0f3460;
+    }
+    body { background: #0d0d1a; color: #e2e8f0; font-family: 'Segoe UI', sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+    .accent-red { color: #e63946; }
+    .btn-primary { background: linear-gradient(135deg, #e63946, #c1121f); transition: all 0.3s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(230,57,70,0.4); }
+    .card { background: #16213e; border: 1px solid #0f3460; border-radius: 12px; }
+    .card-glow:hover { border-color: #e63946; box-shadow: 0 0 20px rgba(230,57,70,0.15); transition: all 0.3s; }
+    .drop-zone { border: 2px dashed #0f3460; transition: all 0.3s; }
+    .drop-zone.drag-over, .drop-zone:hover { border-color: #e63946; background: rgba(230,57,70,0.05); }
+    .input-field { background: #0d0d1a; border: 1px solid #0f3460; color: #e2e8f0; border-radius: 8px; padding: 10px 14px; width: 100%; transition: border-color 0.2s; }
+    .input-field:focus { outline: none; border-color: #e63946; }
+    .input-field option { background: #1a1a2e; }
+    .score-ring { stroke-dasharray: 251.2; stroke-dashoffset: 251.2; transition: stroke-dashoffset 1.5s ease; }
+    .slide-in { animation: slideIn 0.5s ease forwards; }
+    @keyframes slideIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .pulse-dot { animation: pulseDot 1.5s infinite; }
+    @keyframes pulseDot { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+    .value-bar { background: linear-gradient(90deg, #e63946, #f4a261); border-radius: 999px; height: 8px; }
+    .tag { background: rgba(230,57,70,0.15); color: #e63946; border: 1px solid rgba(230,57,70,0.3); border-radius: 6px; padding: 2px 10px; font-size: 12px; }
+    .tab-btn.active { background: #e63946; color: white; }
+    .tab-btn { transition: all 0.2s; }
+    .ad-card { background: linear-gradient(135deg, #16213e, #1a1a2e); border: 1px solid #0f3460; transition: all 0.3s; }
+    .ad-card:hover { border-color: #e63946; transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d1a; }
+    ::-webkit-scrollbar-thumb { background: #0f3460; border-radius: 3px; }
+    .spinner { border: 3px solid #0f3460; border-top-color: #e63946; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="gradient-hero border-b border-blue-900 sticky top-0 z-50 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center">
+        <i class="fas fa-car text-white text-lg"></i>
+      </div>
+      <div>
+        <span class="text-xl font-bold text-white">AutoValue <span class="accent-red">Pro</span></span>
+        <div class="text-xs text-blue-300">AI-Powered Car Valuation</div>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-blue-200">
+      <a href="#valuate" class="hover:text-white transition-colors">Valuate</a>
+      <a href="#listings" class="hover:text-white transition-colors">Listings</a>
+      <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
+    </nav>
+    <a href="#valuate" class="btn-primary text-white text-sm px-4 py-2 rounded-lg font-semibold">
+      Get Free Valuation
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="gradient-hero py-20 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-red-900/30 border border-red-700/50 rounded-full px-4 py-1.5 mb-6 text-sm text-red-300">
+      <i class="fas fa-robot text-xs"></i>
+      Powered by Claude AI Vision Technology
+    </div>
+    <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+      Know Your Car's<br><span class="accent-red">True Market Value</span>
+    </h1>
+    <p class="text-blue-200 text-xl mb-8 max-w-2xl mx-auto">
+      Upload photos, enter vehicle details, and get an AI-powered valuation report
+      with condition analysis, damage assessment, and fair market price — in seconds.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 mb-10">
+      <div class="flex items-center gap-2 text-blue-300 text-sm">
+        <i class="fas fa-camera accent-red"></i> Photo Analysis
+      </div>
+      <div class="flex items-center gap-2 text-blue-300 text-sm">
+        <i class="fas fa-tools accent-red"></i> Condition Report
+      </div>
+      <div class="flex items-center gap-2 text-blue-300 text-sm">
+        <i class="fas fa-dollar-sign accent-red"></i> Market Valuation
+      </div>
+      <div class="flex items-center gap-2 text-blue-300 text-sm">
+        <i class="fas fa-file-alt accent-red"></i> Detailed Review
+      </div>
+    </div>
+    <a href="#valuate" class="btn-primary inline-flex items-center gap-2 text-white px-8 py-4 rounded-xl text-lg font-bold">
+      <i class="fas fa-search-dollar"></i> Valuate My Car
+    </a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-16 px-4 border-b border-blue-900">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold text-center text-white mb-12">How It Works</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="text-center">
+        <div class="w-14 h-14 bg-red-600/20 border border-red-600/40 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-camera text-red-400 text-xl"></i>
+        </div>
+        <h3 class="font-semibold text-white mb-2">1. Upload Photos</h3>
+        <p class="text-blue-300 text-sm">Take or upload multiple photos of exterior, interior, engine, and damage areas</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-red-600/20 border border-red-600/40 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-list-check text-red-400 text-xl"></i>
+        </div>
+        <h3 class="font-semibold text-white mb-2">2. Enter Details</h3>
+        <p class="text-blue-300 text-sm">Fill in year, make, model, mileage, condition, damages, rust level, and more</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-red-600/20 border border-red-600/40 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-brain text-red-400 text-xl"></i>
+        </div>
+        <h3 class="font-semibold text-white mb-2">3. AI Analysis</h3>
+        <p class="text-blue-300 text-sm">Claude's vision AI inspects photos and cross-references with market data</p>
+      </div>
+      <div class="text-center">
+        <div class="w-14 h-14 bg-red-600/20 border border-red-600/40 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-file-invoice-dollar text-red-400 text-xl"></i>
+        </div>
+        <h3 class="font-semibold text-white mb-2">4. Get Report</h3>
+        <p class="text-blue-300 text-sm">Receive a full valuation report with price range, condition grade, and recommendations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUATION FORM -->
+<section id="valuate" class="py-16 px-4">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-white mb-3">Get Your Free Valuation</h2>
+      <p class="text-blue-300">Upload photos and fill in your vehicle details for the most accurate assessment</p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-8">
+
+      <!-- LEFT: IMAGE UPLOAD -->
+      <div class="lg:col-span-2">
+        <div class="card p-6 sticky top-24">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <i class="fas fa-images accent-red"></i> Vehicle Photos
+          </h3>
+          <p class="text-blue-300 text-sm mb-4">Upload photos of exterior, interior, engine bay, and any damage areas. More photos = more accurate valuation.</p>
+
+          <!-- Drop Zone -->
+          <div id="dropZone" class="drop-zone rounded-xl p-8 text-center cursor-pointer mb-4" onclick="document.getElementById('fileInput').click()">
+            <i class="fas fa-cloud-upload-alt text-4xl text-blue-500 mb-3"></i>
+            <p class="text-white font-medium mb-1">Drag & Drop Photos Here</p>
+            <p class="text-blue-400 text-sm">or click to browse</p>
+            <p class="text-blue-500 text-xs mt-2">JPG, PNG, WEBP • Max 20MB each • Up to 10 photos</p>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" multiple class="hidden" onchange="handleFileSelect(event)"/>
+
+          <!-- Photo Grid Preview -->
+          <div id="photoGrid" class="grid grid-cols-3 gap-2 mt-2"></div>
+
+          <!-- Photo Count -->
+          <div id="photoCount" class="text-center text-blue-400 text-sm mt-3 hidden">
+            <i class="fas fa-check-circle text-green-400"></i> <span id="photoCountNum">0</span> photo(s) ready
+          </div>
+
+          <!-- Tips -->
+          <div class="mt-6 space-y-2">
+            <p class="text-xs text-blue-400 font-semibold uppercase tracking-wide mb-2">Photo Tips</p>
+            <div class="flex items-start gap-2 text-xs text-blue-300">
+              <i class="fas fa-check text-green-400 mt-0.5"></i> All four exterior angles
+            </div>
+            <div class="flex items-start gap-2 text-xs text-blue-300">
+              <i class="fas fa-check text-green-400 mt-0.5"></i> Interior, dashboard, seats
+            </div>
+            <div class="flex items-start gap-2 text-xs text-blue-300">
+              <i class="fas fa-check text-green-400 mt-0.5"></i> Engine bay open
+            </div>
+            <div class="flex items-start gap-2 text-xs text-blue-300">
+              <i class="fas fa-check text-green-400 mt-0.5"></i> Any dents, scratches, rust
+            </div>
+            <div class="flex items-start gap-2 text-xs text-blue-300">
+              <i class="fas fa-check text-green-400 mt-0.5"></i> Odometer reading
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="lg:col-span-3">
+        <form id="valuationForm" class="space-y-6">
+
+          <!-- BASIC INFO -->
+          <div class="card p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fas fa-car accent-red"></i> Vehicle Information
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Year *</label>
+                <select name="year" class="input-field" required>
+                  <option value="">Select Year</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Make *</label>
+                <select name="make" class="input-field" required>
+                  <option value="">Select Make</option>
+                  <option>Acura</option><option>Alfa Romeo</option><option>Aston Martin</option>
+                  <option>Audi</option><option>Bentley</option><option>BMW</option>
+                  <option>Buick</option><option>Cadillac</option><option>Chevrolet</option>
+                  <option>Chrysler</option><option>Dodge</option><option>Ferrari</option>
+                  <option>Fiat</option><option>Ford</option><option>Genesis</option>
+                  <option>GMC</option><option>Honda</option><option>Hyundai</option>
+                  <option>Infiniti</option><option>Jaguar</option><option>Jeep</option>
+                  <option>Kia</option><option>Lamborghini</option><option>Land Rover</option>
+                  <option>Lexus</option><option>Lincoln</option><option>Maserati</option>
+                  <option>Mazda</option><option>McLaren</option><option>Mercedes-Benz</option>
+                  <option>MINI</option><option>Mitsubishi</option><option>Nissan</option>
+                  <option>Porsche</option><option>Ram</option><option>Rolls-Royce</option>
+                  <option>Subaru</option><option>Tesla</option><option>Toyota</option>
+                  <option>Volkswagen</option><option>Volvo</option><option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Model *</label>
+                <input type="text" name="model" placeholder="e.g. Camry, F-150, Civic" class="input-field" required/>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Trim / Version</label>
+                <input type="text" name="trim" placeholder="e.g. SE, Sport, Limited" class="input-field"/>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Mileage (miles) *</label>
+                <input type="number" name="mileage" placeholder="e.g. 45000" min="0" max="999999" class="input-field" required/>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Number of Owners</label>
+                <select name="owners" class="input-field">
+                  <option value="">Select</option>
+                  <option>1 - Original Owner</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4 or more</option>
+                  <option>Unknown</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPECS -->
+          <div class="card p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fas fa-cogs accent-red"></i> Specifications
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Transmission</label>
+                <select name="transmission" class="input-field">
+                  <option value="">Select</option>
+                  <option>Automatic</option>
+                  <option>Manual / 6-Speed</option>
+                  <option>CVT</option>
+                  <option>Dual-Clutch (DCT)</option>
+                  <option>Semi-Automatic</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Drivetrain</label>
+                <select name="drivetrain" class="input-field">
+                  <option value="">Select</option>
+                  <option>FWD (Front-Wheel Drive)</option>
+                  <option>RWD (Rear-Wheel Drive)</option>
+                  <option>AWD (All-Wheel Drive)</option>
+                  <option>4WD / 4x4</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Engine</label>
+                <input type="text" name="engine" placeholder="e.g. 2.5L 4-Cyl, 5.0L V8" class="input-field"/>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Fuel Type</label>
+                <select name="fuel_type" class="input-field">
+                  <option value="">Select</option>
+                  <option>Gasoline</option>
+                  <option>Diesel</option>
+                  <option>Hybrid</option>
+                  <option>Plug-in Hybrid (PHEV)</option>
+                  <option>Electric (EV)</option>
+                  <option>Flex Fuel / E85</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Exterior Color</label>
+                <input type="text" name="exterior_color" placeholder="e.g. Pearl White, Midnight Blue" class="input-field"/>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Interior Color</label>
+                <input type="text" name="interior_color" placeholder="e.g. Black Leather, Gray Cloth" class="input-field"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONDITION -->
+          <div class="card p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fas fa-star accent-red"></i> Overall Condition
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
+              <label class="condition-option cursor-pointer">
+                <input type="radio" name="condition" value="Excellent" class="hidden"/>
+                <div class="condition-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                  <i class="fas fa-trophy text-yellow-400 text-xl mb-1"></i>
+                  <div class="text-white font-semibold text-sm">Excellent</div>
+                  <div class="text-blue-400 text-xs">Like new</div>
+                </div>
+              </label>
+              <label class="condition-option cursor-pointer">
+                <input type="radio" name="condition" value="Good" class="hidden"/>
+                <div class="condition-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                  <i class="fas fa-thumbs-up text-green-400 text-xl mb-1"></i>
+                  <div class="text-white font-semibold text-sm">Good</div>
+                  <div class="text-blue-400 text-xs">Minor wear</div>
+                </div>
+              </label>
+              <label class="condition-option cursor-pointer">
+                <input type="radio" name="condition" value="Fair" class="hidden" checked/>
+                <div class="condition-btn border border-red-500 rounded-lg p-3 text-center transition-all" style="background:rgba(230,57,70,0.1)">
+                  <i class="fas fa-minus-circle text-yellow-500 text-xl mb-1"></i>
+                  <div class="text-white font-semibold text-sm">Fair</div>
+                  <div class="text-blue-400 text-xs">Visible wear</div>
+                </div>
+              </label>
+              <label class="condition-option cursor-pointer">
+                <input type="radio" name="condition" value="Poor" class="hidden"/>
+                <div class="condition-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                  <i class="fas fa-exclamation-triangle text-orange-500 text-xl mb-1"></i>
+                  <div class="text-white font-semibold text-sm">Poor</div>
+                  <div class="text-blue-400 text-xs">Heavy wear</div>
+                </div>
+              </label>
+              <label class="condition-option cursor-pointer">
+                <input type="radio" name="condition" value="Salvage" class="hidden"/>
+                <div class="condition-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                  <i class="fas fa-skull-crossbones text-red-500 text-xl mb-1"></i>
+                  <div class="text-white font-semibold text-sm">Salvage</div>
+                  <div class="text-blue-400 text-xs">Major damage</div>
+                </div>
+              </label>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Service History</label>
+                <select name="service_history" class="input-field">
+                  <option value="">Select</option>
+                  <option>Full Service History (All records)</option>
+                  <option>Partial Service History</option>
+                  <option>No Service History</option>
+                  <option>Dealer Serviced</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Accident History</label>
+                <select name="accident_history" class="input-field">
+                  <option value="">Select</option>
+                  <option>No accidents reported</option>
+                  <option>1 minor accident</option>
+                  <option>1 major accident</option>
+                  <option>Multiple accidents</option>
+                  <option>Unknown / Undisclosed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAMAGE ASSESSMENT -->
+          <div class="card p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fas fa-car-crash accent-red"></i> Damage Assessment
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Body Damage</label>
+                <select name="damage_body" class="input-field">
+                  <option value="None">None</option>
+                  <option>Minor scratches</option>
+                  <option>Small dents (&lt; 3 inches)</option>
+                  <option>Large dents</option>
+                  <option>Cracked bumper</option>
+                  <option>Fender damage</option>
+                  <option>Door damage</option>
+                  <option>Roof damage</option>
+                  <option>Major panel damage</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Mechanical Damage</label>
+                <select name="damage_mechanical" class="input-field">
+                  <option value="None">None</option>
+                  <option>Minor engine issue</option>
+                  <option>Major engine issue</option>
+                  <option>Transmission issue</option>
+                  <option>Suspension damage</option>
+                  <option>Frame/Structural damage</option>
+                  <option>Multiple issues</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Interior Damage</label>
+                <select name="damage_interior" class="input-field">
+                  <option value="None">None</option>
+                  <option>Minor stains</option>
+                  <option>Torn upholstery</option>
+                  <option>Damaged dashboard</option>
+                  <option>Broken trim pieces</option>
+                  <option>Water damage</option>
+                  <option>Heavy wear throughout</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label class="block text-blue-300 text-sm mb-1.5">Rust / Corrosion Level</label>
+              <div class="grid grid-cols-4 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="rust" value="None" class="hidden" checked/>
+                  <div class="rust-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                    <div class="w-6 h-6 bg-green-500 rounded-full mx-auto mb-1"></div>
+                    <div class="text-white text-xs font-medium">None</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="rust" value="Light surface rust" class="hidden"/>
+                  <div class="rust-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                    <div class="w-6 h-6 bg-yellow-400 rounded-full mx-auto mb-1"></div>
+                    <div class="text-white text-xs font-medium">Light</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="rust" value="Moderate rust" class="hidden"/>
+                  <div class="rust-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                    <div class="w-6 h-6 bg-orange-500 rounded-full mx-auto mb-1"></div>
+                    <div class="text-white text-xs font-medium">Moderate</div>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="rust" value="Severe rust / structural corrosion" class="hidden"/>
+                  <div class="rust-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all">
+                    <div class="w-6 h-6 bg-red-600 rounded-full mx-auto mb-1"></div>
+                    <div class="text-white text-xs font-medium">Severe</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- MECHANICAL DETAILS -->
+          <div class="card p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fas fa-wrench accent-red"></i> Mechanical Details
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Wheel Alignment</label>
+                <select name="wheel_alignment" class="input-field">
+                  <option value="">Select</option>
+                  <option>Properly aligned — no drift</option>
+                  <option>Slightly off — minor correction needed</option>
+                  <option>Noticeably off — alignment required</option>
+                  <option>Severely misaligned — unsafe</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Tire Condition</label>
+                <select name="tire_condition" class="input-field">
+                  <option value="">Select</option>
+                  <option>New (0–5k miles)</option>
+                  <option>Good (5–20k miles, 7+ mm)</option>
+                  <option>Fair (20–40k miles, 4–7mm)</option>
+                  <option>Worn (near replacement, &lt;4mm)</option>
+                  <option>Mixed (different tires on axles)</option>
+                  <option>Flat / Damaged</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Brake Condition</label>
+                <select name="brake_condition" class="input-field">
+                  <option value="">Select</option>
+                  <option>Excellent — recently replaced</option>
+                  <option>Good — adequate life remaining</option>
+                  <option>Fair — will need replacement soon</option>
+                  <option>Poor — immediate replacement needed</option>
+                  <option>Unknown</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Engine Condition</label>
+                <select name="engine_condition" class="input-field">
+                  <option value="">Select</option>
+                  <option>Excellent — no issues, clean</option>
+                  <option>Good — minor leaks or wear</option>
+                  <option>Fair — needs attention</option>
+                  <option>Poor — major issues</option>
+                  <option>Unknown</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Air Conditioning</label>
+                <select name="ac_working" class="input-field">
+                  <option value="">Select</option>
+                  <option>Works perfectly — cold air</option>
+                  <option>Partially working — weak cooling</option>
+                  <option>Not working</option>
+                  <option>Not applicable</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">Electronics / Features</label>
+                <select name="electronics_working" class="input-field">
+                  <option value="">Select</option>
+                  <option>All electronics fully functional</option>
+                  <option>Minor issues (1-2 features)</option>
+                  <option>Multiple electronics issues</option>
+                  <option>Major electrical problems</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOCATION & NOTES -->
+          <div class="card p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fas fa-map-marker-alt accent-red"></i> Location & Additional Notes
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-blue-300 text-sm mb-1.5">City / State or ZIP Code</label>
+                <input type="text" name="location" placeholder="e.g. Los Angeles, CA or 90001" class="input-field"/>
+              </div>
+            </div>
+            <div>
+              <label class="block text-blue-300 text-sm mb-1.5">Additional Notes</label>
+              <textarea name="notes" rows="3" placeholder="Any other details: recent repairs, upgrades, known issues, original tires, new battery, etc." class="input-field resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- SUBMIT -->
+          <button type="submit" id="submitBtn" class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-3">
+            <i class="fas fa-search-dollar text-xl"></i>
+            Analyze & Get Valuation Report
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- RESULTS SECTION -->
+    <div id="results" class="hidden mt-12 slide-in">
+
+      <!-- Loading state -->
+      <div id="loadingState" class="text-center py-20">
+        <div class="w-16 h-16 spinner mx-auto mb-6"></div>
+        <h3 class="text-2xl font-bold text-white mb-2">Analyzing Your Vehicle</h3>
+        <p class="text-blue-300 mb-6">Claude AI is inspecting photos and calculating market value...</p>
+        <div class="flex justify-center gap-3">
+          <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot" style="animation-delay:0s"></div>
+          <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot" style="animation-delay:0.3s"></div>
+          <div class="w-2 h-2 bg-red-500 rounded-full pulse-dot" style="animation-delay:0.6s"></div>
+        </div>
+      </div>
+
+      <!-- Result Content -->
+      <div id="resultContent" class="hidden">
+
+        <!-- Value Banner -->
+        <div class="card p-8 mb-6 text-center relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-red-900/20 to-blue-900/20"></div>
+          <div class="relative">
+            <div class="inline-flex items-center gap-2 bg-green-900/40 border border-green-700/50 rounded-full px-4 py-1 text-sm text-green-300 mb-4">
+              <i class="fas fa-check-circle"></i> Valuation Complete
+            </div>
+            <h2 class="text-2xl font-bold text-white mb-2" id="vehicleTitle">Vehicle Valuation</h2>
+            <p class="text-blue-300 mb-6" id="marketSummary"></p>
+            <div class="flex justify-center items-center gap-8 flex-wrap">
+              <div>
+                <div class="text-blue-400 text-sm mb-1">Conservative</div>
+                <div class="text-3xl font-bold text-white" id="valueLow"></div>
+              </div>
+              <div class="text-center">
+                <div class="text-red-400 text-sm mb-1 font-semibold">FAIR MARKET VALUE</div>
+                <div class="text-5xl font-bold text-white mb-1" id="valueMid"></div>
+                <div class="inline-flex items-center gap-1 text-xs text-blue-400 bg-blue-900/30 px-3 py-1 rounded-full" id="conditionBadge"></div>
+              </div>
+              <div>
+                <div class="text-blue-400 text-sm mb-1">Optimistic</div>
+                <div class="text-3xl font-bold text-white" id="valueHigh"></div>
+              </div>
+            </div>
+            <div class="mt-6 max-w-sm mx-auto">
+              <div class="flex justify-between text-xs text-blue-400 mb-1">
+                <span>Value Range</span>
+                <span id="valueRange"></span>
+              </div>
+              <div class="bg-blue-900/40 rounded-full h-2.5 relative">
+                <div class="value-bar h-2.5 absolute left-0" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Score + Details Grid -->
+        <div class="grid md:grid-cols-3 gap-6 mb-6">
+          <!-- Score -->
+          <div class="card p-6 flex flex-col items-center">
+            <h3 class="text-white font-bold mb-4">Condition Score</h3>
+            <div class="relative w-36 h-36">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#0f3460" stroke-width="10"/>
+                <circle id="scoreCircle" cx="50" cy="50" r="40" fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round" class="score-ring"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="text-4xl font-bold text-white" id="conditionScore">-</span>
+                <span class="text-blue-400 text-xs">out of 10</span>
+              </div>
+            </div>
+            <div id="conditionGrade" class="mt-3 tag text-lg px-4 py-1"></div>
+          </div>
+
+          <!-- Key Factors -->
+          <div class="card p-6 md:col-span-2">
+            <h3 class="text-white font-bold mb-4">Value Factors</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-green-400 text-sm font-semibold mb-2 flex items-center gap-1">
+                  <i class="fas fa-arrow-up text-xs"></i> Increasing Value
+                </p>
+                <ul id="posFactors" class="space-y-1.5 text-sm text-blue-200"></ul>
+              </div>
+              <div>
+                <p class="text-red-400 text-sm font-semibold mb-2 flex items-center gap-1">
+                  <i class="fas fa-arrow-down text-xs"></i> Decreasing Value
+                </p>
+                <ul id="negFactors" class="space-y-1.5 text-sm text-blue-200"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabbed Detail Report -->
+        <div class="card p-6 mb-6">
+          <div class="flex gap-2 mb-6 flex-wrap">
+            <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-medium" onclick="showTab('exterior')">
+              <i class="fas fa-car mr-1"></i> Exterior
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-blue-300 hover:text-white" onclick="showTab('interior')">
+              <i class="fas fa-couch mr-1"></i> Interior
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-blue-300 hover:text-white" onclick="showTab('mechanical')">
+              <i class="fas fa-wrench mr-1"></i> Mechanical
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-blue-300 hover:text-white" onclick="showTab('safety')">
+              <i class="fas fa-shield-alt mr-1"></i> Safety
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-blue-300 hover:text-white" onclick="showTab('rust_corrosion')">
+              <i class="fas fa-exclamation-circle mr-1"></i> Rust
+            </button>
+            <button class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-blue-300 hover:text-white" onclick="showTab('tires_wheels')">
+              <i class="fas fa-circle-notch mr-1"></i> Tires
+            </button>
+          </div>
+          <div id="tabContent" class="text-blue-200 leading-relaxed text-sm"></div>
+        </div>
+
+        <!-- Pros, Cons, Recommendations -->
+        <div class="grid md:grid-cols-3 gap-6 mb-6">
+          <div class="card p-6">
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fas fa-thumbs-up text-green-400"></i> Pros
+            </h3>
+            <ul id="prosList" class="space-y-2 text-sm text-blue-200"></ul>
+          </div>
+          <div class="card p-6">
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fas fa-thumbs-down text-red-400"></i> Cons
+            </h3>
+            <ul id="consList" class="space-y-2 text-sm text-blue-200"></ul>
+          </div>
+          <div class="card p-6">
+            <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+              <i class="fas fa-lightbulb text-yellow-400"></i> Recommendations
+            </h3>
+            <ul id="recsList" class="space-y-2 text-sm text-blue-200"></ul>
+          </div>
+        </div>
+
+        <!-- Negotiation + Market -->
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="card p-6">
+            <h3 class="text-white font-bold mb-3 flex items-center gap-2">
+              <i class="fas fa-handshake accent-red"></i> Negotiation Tips
+            </h3>
+            <p id="negotiationTips" class="text-blue-200 text-sm leading-relaxed"></p>
+          </div>
+          <div class="card p-6">
+            <h3 class="text-white font-bold mb-3 flex items-center gap-2">
+              <i class="fas fa-chart-line accent-red"></i> Market Comparison
+            </h3>
+            <p id="marketComparison" class="text-blue-200 text-sm leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Inspection Priority -->
+        <div class="card p-6 mb-6" id="inspectionSection">
+          <h3 class="text-white font-bold mb-4 flex items-center gap-2">
+            <i class="fas fa-clipboard-list accent-red"></i> Inspection Priority Items
+          </h3>
+          <div id="inspectionList" class="grid md:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- New Valuation Button -->
+        <div class="text-center">
+          <button onclick="resetForm()" class="btn-primary px-8 py-3 rounded-xl text-white font-bold">
+            <i class="fas fa-redo mr-2"></i> Valuate Another Vehicle
+          </button>
+        </div>
+
+      </div><!-- /resultContent -->
+    </div><!-- /results -->
+  </div>
+</section>
+
+<!-- CAR ADS / LISTINGS -->
+<section id="listings" class="py-16 px-4 border-t border-blue-900">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+      <div>
+        <h2 class="text-3xl font-bold text-white">Featured Listings</h2>
+        <p class="text-blue-300 mt-1">Browse pre-valued used cars near you</p>
+      </div>
+      <div class="flex gap-3">
+        <select id="filterMake" class="input-field w-auto text-sm" onchange="filterListings()">
+          <option value="">All Makes</option>
+          <option>Toyota</option><option>Honda</option><option>Ford</option>
+          <option>BMW</option><option>Tesla</option><option>Chevrolet</option>
+        </select>
+        <select id="filterCondition" class="input-field w-auto text-sm" onchange="filterListings()">
+          <option value="">All Conditions</option>
+          <option>Excellent</option><option>Good</option><option>Fair</option>
+        </select>
+      </div>
+    </div>
+    <div id="adGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="gradient-hero border-t border-blue-900 py-10 px-4 text-center">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex items-center justify-center gap-3 mb-4">
+      <div class="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
+        <i class="fas fa-car text-white text-sm"></i>
+      </div>
+      <span class="text-lg font-bold text-white">AutoValue <span class="accent-red">Pro</span></span>
+    </div>
+    <p class="text-blue-400 text-sm mb-2">AI-Powered Used Car Valuation Platform</p>
+    <p class="text-blue-600 text-xs">Valuations are estimates based on provided information and AI analysis. Always consult a professional mechanic before purchase.</p>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+const CAR_ADS = [
+  { id:1, year:2020, make:"Toyota", model:"Camry", trim:"SE", mileage:"34,200", condition:"Excellent", price:22500, color:"Pearl White", image:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400&h=250&fit=crop", location:"Los Angeles, CA", features:["Apple CarPlay","Lane Assist","Backup Cam","Sunroof"], conditionScore:9 },
+  { id:2, year:2019, make:"Honda", model:"Civic", trim:"Sport Touring", mileage:"48,100", condition:"Good", price:18900, color:"Sonic Gray", image:"https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?w=400&h=250&fit=crop", location:"San Francisco, CA", features:["Honda Sensing","Heated Seats","Wireless Charging","Turbo Engine"], conditionScore:8 },
+  { id:3, year:2021, make:"Ford", model:"F-150", trim:"XLT 4x4", mileage:"27,800", condition:"Excellent", price:41000, color:"Iconic Silver", image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop", location:"Dallas, TX", features:["4x4","Pro Power Onboard","Ford Co-Pilot360","8-ft Bed"], conditionScore:9 },
+  { id:4, year:2018, make:"BMW", model:"3 Series", trim:"330i M Sport", mileage:"62,500", condition:"Good", price:27800, color:"Alpine White", image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=250&fit=crop", location:"Chicago, IL", features:["M Sport Package","Heads-Up Display","Heated Seats","Harman Kardon"], conditionScore:7 },
+  { id:5, year:2022, make:"Tesla", model:"Model 3", trim:"Long Range AWD", mileage:"19,400", condition:"Excellent", price:36500, color:"Deep Blue Metallic", image:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=400&h=250&fit=crop", location:"Austin, TX", features:["358mi Range","Autopilot","Supercharger Access","Glass Roof"], conditionScore:10 },
+  { id:6, year:2017, make:"Chevrolet", model:"Camaro", trim:"SS 1LE", mileage:"41,200", condition:"Fair", price:29900, color:"Rally Green", image:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=250&fit=crop", location:"Miami, FL", features:["6.2L V8 455hp","Manual 6-Speed","Brembo Brakes","Magnetic Ride"], conditionScore:6 },
+  { id:7, year:2020, make:"Jeep", model:"Wrangler", trim:"Rubicon", mileage:"38,900", condition:"Good", price:43500, color:"Gecko Green", image:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&h=250&fit=crop", location:"Denver, CO", features:["4:1 Low Range","Dana 44 Axles","Rock-Trac","Removable Doors"], conditionScore:8 },
+  { id:8, year:2019, make:"Mazda", model:"MX-5 Miata", trim:"RF Club", mileage:"29,700", condition:"Excellent", price:28900, color:"Soul Red Crystal", image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=250&fit=crop", location:"Seattle, WA", features:["Power Hardtop","Bose Audio","Bilstein Shocks","LSD"], conditionScore:9 },
+  { id:9, year:2016, make:"Honda", model:"Accord", trim:"EX-L V6", mileage:"78,400", condition:"Fair", price:14200, color:"Modern Steel", image:"https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400&h=250&fit=crop", location:"Phoenix, AZ", features:["3.5L V6","Leather Seats","Sunroof","Honda Sensing"], conditionScore:6 },
+];
+
+let uploadedImages = [];
+let currentReport = null;
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener("DOMContentLoaded", () => {
+  // Populate year dropdown
+  const yearSel = document.querySelector('select[name="year"]');
+  for (let y = new Date().getFullYear(); y >= 1980; y--) {
+    yearSel.innerHTML += `<option>${y}</option>`;
+  }
+
+  // Condition radio styling
+  document.querySelectorAll('.condition-option input').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.condition-btn').forEach(b => {
+        b.style.background = '';
+        b.style.borderColor = '';
+        b.className = 'condition-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all';
+      });
+      radio.nextElementSibling.style.background = 'rgba(230,57,70,0.1)';
+      radio.nextElementSibling.style.borderColor = '#e63946';
+    });
+  });
+
+  // Rust radio styling
+  document.querySelectorAll('.rust-btn').forEach((btn, i) => {
+    const radio = btn.previousElementSibling;
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.rust-btn').forEach(b => {
+        b.style.background = '';
+        b.className = 'rust-btn border border-blue-800 rounded-lg p-3 text-center hover:border-red-500 transition-all';
+      });
+      btn.style.background = 'rgba(230,57,70,0.1)';
+      btn.style.borderColor = '#e63946';
+    });
+  });
+
+  // Drag and drop
+  const dropZone = document.getElementById('dropZone');
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    handleFiles(Array.from(e.dataTransfer.files));
+  });
+
+  // Form submit
+  document.getElementById('valuationForm').addEventListener('submit', handleSubmit);
+
+  // Render ads
+  renderAds(CAR_ADS);
+});
+
+// ============================================================
+//  IMAGE HANDLING
+// ============================================================
+function handleFileSelect(e) { handleFiles(Array.from(e.target.files)); }
+
+function handleFiles(files) {
+  const valid = files.filter(f => f.type.startsWith('image/'));
+  if (uploadedImages.length + valid.length > 10) {
+    alert('Maximum 10 photos allowed.');
+    return;
+  }
+  valid.forEach(file => {
+    if (file.size > 20 * 1024 * 1024) { alert(`${file.name} exceeds 20MB limit.`); return; }
+    const reader = new FileReader();
+    reader.onload = e => {
+      uploadedImages.push({ name: file.name, data: e.target.result, type: file.type });
+      renderPhotoGrid();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderPhotoGrid() {
+  const grid = document.getElementById('photoGrid');
+  grid.innerHTML = uploadedImages.map((img, i) => `
+    <div class="relative group rounded-lg overflow-hidden aspect-square">
+      <img src="${img.data}" class="w-full h-full object-cover"/>
+      <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+        <button onclick="removePhoto(${i})" class="text-white bg-red-600 rounded-full w-7 h-7 text-sm hover:bg-red-700">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-1 truncate">${img.name}</div>
+    </div>
+  `).join('');
+  const countEl = document.getElementById('photoCount');
+  const numEl = document.getElementById('photoCountNum');
+  if (uploadedImages.length > 0) {
+    countEl.classList.remove('hidden');
+    numEl.textContent = uploadedImages.length;
+  } else {
+    countEl.classList.add('hidden');
+  }
+}
+
+function removePhoto(index) {
+  uploadedImages.splice(index, 1);
+  renderPhotoGrid();
+}
+
+// ============================================================
+//  FORM SUBMIT
+// ============================================================
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const formData = new FormData(form);
+  const details = {};
+  formData.forEach((v, k) => { if (v) details[k] = v; });
+
+  // Convert images to base64 strips (remove data URL prefix)
+  const images = uploadedImages.map(img => ({
+    data: img.data.split(',')[1],
+    type: img.type
+  }));
+
+  // Show results section + loading
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.remove('hidden');
+  document.getElementById('loadingState').classList.remove('hidden');
+  document.getElementById('resultContent').classList.add('hidden');
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Disable submit
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="w-5 h-5 spinner mr-3"></div> Analyzing...';
+
+  try {
+    const res = await fetch('/api/valuate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ car_details: details, images })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Valuation failed');
+    renderResults(data.valuation, details);
+  } catch (err) {
+    document.getElementById('loadingState').innerHTML = `
+      <div class="text-center py-10">
+        <i class="fas fa-exclamation-circle text-red-400 text-5xl mb-4"></i>
+        <h3 class="text-xl font-bold text-white mb-2">Analysis Failed</h3>
+        <p class="text-blue-300 mb-6">${err.message}</p>
+        <button onclick="resetLoading()" class="btn-primary px-6 py-2 rounded-lg text-white font-semibold">Try Again</button>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-search-dollar text-xl"></i> Analyze & Get Valuation Report';
+  }
+}
+
+function resetLoading() {
+  document.getElementById('results').classList.add('hidden');
+}
+
+// ============================================================
+//  RENDER RESULTS
+// ============================================================
+function renderResults(r, details) {
+  currentReport = r;
+  document.getElementById('loadingState').classList.add('hidden');
+  document.getElementById('resultContent').classList.remove('hidden');
+
+  // Vehicle title
+  const title = [details.year, details.make, details.model, details.trim].filter(Boolean).join(' ');
+  document.getElementById('vehicleTitle').textContent = title || 'Vehicle Valuation Report';
+
+  // Values
+  const fmt = v => '$' + parseInt(v).toLocaleString();
+  document.getElementById('valueLow').textContent = fmt(r.estimated_value.low);
+  document.getElementById('valueMid').textContent = fmt(r.estimated_value.mid);
+  document.getElementById('valueHigh').textContent = fmt(r.estimated_value.high);
+  document.getElementById('valueRange').textContent = `${fmt(r.estimated_value.low)} – ${fmt(r.estimated_value.high)}`;
+  document.getElementById('marketSummary').textContent = r.market_summary || '';
+
+  // Score ring
+  const score = parseInt(r.condition_score) || 5;
+  const circumference = 251.2;
+  const offset = circumference - (score / 10) * circumference;
+  setTimeout(() => {
+    document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+  }, 100);
+  document.getElementById('conditionScore').textContent = score;
+  document.getElementById('conditionGrade').textContent = r.condition_grade || '';
+
+  // Condition badge
+  const gradeColors = { Excellent:'text-green-300 bg-green-900/40 border-green-700/50', Good:'text-blue-300 bg-blue-900/40 border-blue-700/50', Fair:'text-yellow-300 bg-yellow-900/40 border-yellow-700/50', Poor:'text-orange-300 bg-orange-900/40 border-orange-700/50', Salvage:'text-red-300 bg-red-900/40 border-red-700/50' };
+  const grade = r.condition_grade || 'Good';
+  document.getElementById('conditionBadge').className = `inline-flex items-center gap-1 text-xs border px-3 py-1 rounded-full ${gradeColors[grade] || gradeColors.Good}`;
+  document.getElementById('conditionBadge').innerHTML = `<i class="fas fa-star text-xs"></i> Condition: ${grade} (${score}/10)`;
+
+  // Value factors
+  const posList = document.getElementById('posFactors');
+  const negList = document.getElementById('negFactors');
+  posList.innerHTML = (r.value_factors?.positive || []).map(f => `<li class="flex items-start gap-1.5"><i class="fas fa-plus text-green-400 text-xs mt-0.5"></i>${f}</li>`).join('');
+  negList.innerHTML = (r.value_factors?.negative || []).map(f => `<li class="flex items-start gap-1.5"><i class="fas fa-minus text-red-400 text-xs mt-0.5"></i>${f}</li>`).join('');
+
+  // Tab content
+  window._tabData = r.detailed_report || {};
+  showTab('exterior');
+
+  // Pros, Cons, Recs
+  document.getElementById('prosList').innerHTML = (r.pros || []).map(p => `<li class="flex items-start gap-2"><i class="fas fa-check text-green-400 text-xs mt-0.5"></i>${p}</li>`).join('');
+  document.getElementById('consList').innerHTML = (r.cons || []).map(c => `<li class="flex items-start gap-2"><i class="fas fa-times text-red-400 text-xs mt-0.5"></i>${c}</li>`).join('');
+  document.getElementById('recsList').innerHTML = (r.recommendations || []).map(rec => `<li class="flex items-start gap-2"><i class="fas fa-arrow-right text-yellow-400 text-xs mt-0.5"></i>${rec}</li>`).join('');
+
+  // Negotiation & Market
+  document.getElementById('negotiationTips').textContent = r.negotiation_tips || '';
+  document.getElementById('marketComparison').textContent = r.comparable_market_value || '';
+
+  // Inspection priority
+  const inspItems = r.inspection_priority || [];
+  if (inspItems.length > 0) {
+    document.getElementById('inspectionSection').classList.remove('hidden');
+    document.getElementById('inspectionList').innerHTML = inspItems.map((item, i) => `
+      <div class="flex items-center gap-2 bg-red-900/20 border border-red-800/40 rounded-lg px-3 py-2">
+        <span class="w-6 h-6 bg-red-600 rounded-full text-white text-xs flex items-center justify-center font-bold">${i+1}</span>
+        <span class="text-blue-200 text-sm">${item}</span>
+      </div>`).join('');
+  } else {
+    document.getElementById('inspectionSection').classList.add('hidden');
+  }
+
+  document.getElementById('resultContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ============================================================
+//  TABS
+// ============================================================
+const TAB_LABELS = { exterior:'Exterior', interior:'Interior', mechanical:'Mechanical', safety:'Safety Concerns', rust_corrosion:'Rust & Corrosion', tires_wheels:'Tires & Wheels' };
+const TAB_ICONS = { exterior:'fas fa-car', interior:'fas fa-couch', mechanical:'fas fa-wrench', safety:'fas fa-shield-alt', rust_corrosion:'fas fa-exclamation-circle', tires_wheels:'fas fa-circle-notch' };
+
+function showTab(key) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.classList.add('text-blue-300');
+    b.classList.remove('text-white');
+  });
+  const activeBtn = [...document.querySelectorAll('.tab-btn')].find(b => b.getAttribute('onclick')?.includes(`'${key}'`));
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+    activeBtn.classList.remove('text-blue-300');
+    activeBtn.classList.add('text-white');
+  }
+  const data = window._tabData || {};
+  document.getElementById('tabContent').innerHTML = `
+    <div class="flex items-center gap-2 mb-3">
+      <i class="${TAB_ICONS[key]} accent-red"></i>
+      <h4 class="font-semibold text-white">${TAB_LABELS[key]}</h4>
+    </div>
+    <p class="leading-relaxed">${data[key] || 'No specific assessment available for this section.'}</p>`;
+}
+
+// ============================================================
+//  RESET
+// ============================================================
+function resetForm() {
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('valuationForm').reset();
+  uploadedImages = [];
+  renderPhotoGrid();
+  document.getElementById('valuate').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ============================================================
+//  ADS
+// ============================================================
+function renderAds(ads) {
+  const condColors = { Excellent:'bg-green-800/50 text-green-300', Good:'bg-blue-800/50 text-blue-300', Fair:'bg-yellow-800/50 text-yellow-300', Poor:'bg-red-800/50 text-red-300' };
+  document.getElementById('adGrid').innerHTML = ads.map(ad => `
+    <div class="ad-card rounded-xl overflow-hidden cursor-pointer" onclick="showAdDetail(${ad.id})">
+      <div class="relative">
+        <img src="${ad.image}" alt="${ad.year} ${ad.make} ${ad.model}" class="w-full h-48 object-cover"/>
+        <div class="absolute top-3 left-3 ${condColors[ad.condition] || condColors.Good} text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur-sm">
+          ${ad.condition}
+        </div>
+        <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm">
+          Score: ${ad.conditionScore}/10
+        </div>
+      </div>
+      <div class="p-5">
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="text-white font-bold text-lg">${ad.year} ${ad.make} ${ad.model}</h3>
+          <span class="text-red-400 font-bold text-xl">$${ad.price.toLocaleString()}</span>
+        </div>
+        <div class="text-blue-400 text-sm mb-1">${ad.trim}</div>
+        <div class="flex items-center gap-4 text-blue-300 text-xs mb-3">
+          <span><i class="fas fa-tachometer-alt mr-1"></i>${ad.mileage} mi</span>
+          <span><i class="fas fa-palette mr-1"></i>${ad.color}</span>
+          <span><i class="fas fa-map-marker-alt mr-1"></i>${ad.location}</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${ad.features.slice(0,3).map(f => `<span class="tag">${f}</span>`).join('')}
+          ${ad.features.length > 3 ? `<span class="tag">+${ad.features.length-3} more</span>` : ''}
+        </div>
+        <button class="mt-4 w-full btn-primary py-2 rounded-lg text-white text-sm font-semibold">
+          <i class="fas fa-eye mr-1"></i> View Details & Contact Seller
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function filterListings() {
+  const make = document.getElementById('filterMake').value;
+  const cond = document.getElementById('filterCondition').value;
+  const filtered = CAR_ADS.filter(ad =>
+    (!make || ad.make === make) &&
+    (!cond || ad.condition === cond)
+  );
+  renderAds(filtered);
+  if (filtered.length === 0) {
+    document.getElementById('adGrid').innerHTML = `<div class="col-span-3 text-center py-12 text-blue-400"><i class="fas fa-search text-4xl mb-3"></i><p>No listings match your filters.</p></div>`;
+  }
+}
+
+function showAdDetail(id) {
+  const ad = CAR_ADS.find(a => a.id === id);
+  if (!ad) return;
+  alert(`📋 ${ad.year} ${ad.make} ${ad.model} ${ad.trim}\n\n💰 Price: $${ad.price.toLocaleString()}\n📍 Location: ${ad.location}\n🛣️ Mileage: ${ad.mileage} miles\n🎨 Color: ${ad.color}\n⭐ Condition: ${ad.condition} (${ad.conditionScore}/10)\n\n✨ Features:\n${ad.features.map(f=>'• '+f).join('\n')}\n\nContact seller to schedule a viewing!`);
+}
+</script>
+</body>
+</html>
