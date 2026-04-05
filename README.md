@@ -2,7 +2,7 @@
 
 A full-stack web application that provides accurate used car valuations using AI vision analysis. Upload car photos, enter vehicle details, and get a comprehensive market value report instantly.
 
-![AutoValue Pro](https://img.shields.io/badge/AutoValue-Pro-red?style=for-the-badge&logo=car&logoColor=white)
+![AutoValue Pro](https://img.shields.io/badge/AutoValue-Pro-red?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.9+-blue?style=for-the-badge&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.0+-green?style=for-the-badge&logo=flask&logoColor=white)
 
